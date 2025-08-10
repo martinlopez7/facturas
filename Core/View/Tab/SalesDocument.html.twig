@@ -429,6 +429,31 @@
     });
 </script>
 
+<!-- Incluye los scripts necesarios para la importación de Excel -->
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script src="/Core/Assets/JS/ImportPedidoExcel.js"></script>
+<script>
+$(document).ready(function () {
+    // Inicializa el botón de importar Excel
+    if (typeof addImportPedidoExcelButton !== 'undefined') {
+        addImportPedidoExcelButton('#import-excel-container', function(lines) {
+            // Añade las líneas importadas a la tabla visual, sin guardar
+            lines.forEach(function(line) {
+                let nuevaFila = `<tr class='doc-line-imported'>
+                    <td colspan='2'></td>
+                    <td><textarea class='form-control doc-line-desc'>${line.descripcion}</textarea></td>
+                    <td><input type='number' class='form-control doc-line-qty' value='${line.uds}' min='1'/></td>
+                    <td><input type='number' class='form-control doc-line-price' value='${line.precio.toFixed(2)}' step='0.01'/></td>
+                    <td colspan='99'></td>
+                </tr>`;
+                $('#salesFormLines table tbody').append(nuevaFila);
+            });
+        });
+    }
+});
+</script>
+
+<div id="import-excel-container" class="mb-3"></div>
 <form name="salesForm" method="post">
     {{ formToken() }}
     <input type="hidden" name="action"/>
